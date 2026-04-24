@@ -1,0 +1,12 @@
+src/ui/VentanaPrincipal.java
+src/datos/ConfiguracionApp.java
+src/logica/gestor/Gestor.java
+src/logica/dominio/Objeto.java
+src/logica/dominio/OrdenAdjudicacion.java
+src/logica/dominio/Categoria.java
+src/logica/dominio/Usuario.java
+src/logica/dominio/Subasta.java
+src/logica/dominio/Vendedor.java
+src/logica/dominio/Moderador.java
+src/logica/dominio/Oferta.java
+src/logica/dominio/Coleccionista.java

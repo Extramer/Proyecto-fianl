@@ -1,0 +1,165 @@
+classDiagram
+    class Usuario {
+        <<abstract>>
+        -String nombre
+        -String identificacion
+        -LocalDate fechaNacimiento
+        -String contrasena
+        -String correo
+        -boolean activo
+        +calcularEdad() int
+        +esMayorDeEdad() boolean
+        +isActivo() boolean
+        +setActivo(boolean)
+        +getNombre() String
+        +getIdentificacion() String
+        +getCorreo() String
+        +toString() String
+    }
+
+    class Moderador {
+        +Moderador()
+        +Moderador(nombre, id, fecha, pass, correo)
+        +toString() String
+    }
+
+    class Vendedor {
+        -double puntuacion
+        -String direccion
+        +Vendedor()
+        +Vendedor(nombre, id, fecha, pass, correo, punt, dir)
+        +getPuntuacion() double
+        +getDireccion() String
+        +toString() String
+    }
+
+    class Coleccionista {
+        -double puntuacion
+        -String direccion
+        -ArrayList~String~ intereses
+        -ArrayList~Objeto~ coleccion
+        +Coleccionista()
+        +Coleccionista(nombre, id, fecha, pass, correo, punt, dir)
+        +agregarInteres(String)
+        +agregarObjeto(Objeto)
+        +tieneObjeto(Objeto) boolean
+        +getPuntuacion() double
+        +getColeccion() ArrayList
+        +toString() String
+    }
+
+    class Objeto {
+        -String nombre
+        -String descripcion
+        -String estado
+        -LocalDate fechaCompra
+        +Objeto()
+        +Objeto(nombre, desc, estado, fecha)
+        +calcularAntiguedad() String
+        +getNombre() String
+        +getEstado() String
+        +toString() String
+    }
+
+    class Oferta {
+        -String nombreOferente
+        -double puntuacionOferente
+        -double precioOfertado
+        +Oferta()
+        +Oferta(nombre, puntuacion, precio)
+        +getNombreOferente() String
+        +getPrecioOfertado() double
+        +toString() String
+    }
+
+    class Subasta {
+        -LocalDateTime fechaVencimiento
+        -Usuario creador
+        -double precioMinimo
+        -ArrayList~Objeto~ objetos
+        -ArrayList~Oferta~ ofertas
+        -String estado
+        -Categoria categoria
+        -Moderador moderadorAsignado
+        -OrdenAdjudicacion orden
+        +Subasta()
+        +Subasta(fecha, creador, precio, estado)
+        +calcularTiempoRestante() String
+        +agregarObjeto(Objeto)
+        +agregarOferta(Oferta)
+        +getMejorOferta() Oferta
+        +getPuntuacionCreador() double
+        +getEstado() String
+        +setEstado(String)
+        +toString() String
+    }
+
+    class OrdenAdjudicacion {
+        -String nombreGanador
+        -LocalDate fechaOrden
+        -ArrayList~Objeto~ objetosAdjudicados
+        -double precioTotal
+        +OrdenAdjudicacion()
+        +OrdenAdjudicacion(ganador, fecha, objetos, precio)
+        +getNombreGanador() String
+        +getPrecioTotal() double
+        +toString() String
+    }
+
+    class Categoria {
+        -String nombre
+        -String descripcion
+        +Categoria()
+        +Categoria(nombre, desc)
+        +getNombre() String
+        +toString() String
+    }
+
+    class Gestor {
+        -ArrayList~Usuario~ usuarios
+        -ArrayList~Subasta~ subastas
+        -ArrayList~Oferta~ ofertas
+        -ArrayList~Categoria~ categorias
+        -Moderador moderador
+        -Usuario usuarioActivo
+        +existeModerador() boolean
+        +registrarModerador(...) String
+        +registrarColeccionista(...) String
+        +registrarVendedor(...) String
+        +modificarUsuario(...) String
+        +cambiarEstadoUsuario(...) String
+        +iniciarSesion(id, pass) String
+        +cerrarSesion() String
+        +crearCategoria(nombre, desc) String
+        +crearSubasta(...) String
+        +cerrarSubasta(int) String
+        +asignarGanador(int) String
+        +aceptarAdjudicacion(int) String
+        +crearOferta(int, double) String
+        +listarUsuarios() ArrayList
+        +listarSubastas() ArrayList
+        +listarMisSubastas() ArrayList
+        +listarCategorias() ArrayList
+        +getUsuarioActivo() Usuario
+    }
+
+    Usuario <|-- Moderador
+    Usuario <|-- Vendedor
+    Usuario <|-- Coleccionista
+
+    Coleccionista "1" o-- "0..*" Objeto : coleccion
+
+    Subasta "1" --> "1" Usuario : creador
+    Subasta "1" o-- "1..*" Objeto : objetos subastados
+    Subasta "1" o-- "0..*" Oferta : recibe
+    Subasta "1" --> "0..1" Categoria : clasificada en
+    Subasta "1" --> "0..1" Moderador : moderadorAsignado
+    Subasta "1" --> "0..1" OrdenAdjudicacion : genera
+
+    OrdenAdjudicacion "1" o-- "1..*" Objeto : adjudicados
+
+    Gestor "1" --> "0..*" Usuario : gestiona
+    Gestor "1" --> "0..*" Subasta : administra
+    Gestor "1" --> "0..*" Oferta : registra
+    Gestor "1" --> "0..*" Categoria : crea
+    Gestor "1" --> "0..1" Moderador : modera
